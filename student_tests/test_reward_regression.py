@@ -27,9 +27,19 @@ CASES = [
     ("Đáp số: 12\nKiểm tra lại kết quả.", "12", False),
     ("   Đáp số: 12", "12", False),
     ("Đáp số: 12   ", "12", False),
+    ("6 * 7 = 42\nĐáp số: \\boxed{42}", "42", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Bọc đáp án trong cú pháp LaTeX \\boxed{} (mẫu rất hay gặp ở LLM toán học): "
+        "weak_verifier dùng regex r'-?[0-9]+' rút được số 42 nên chấm nhầm 1.0, "
+        "trong khi verifier C1 yêu cầu dòng cuối chỉ gồm 'Đáp số: <số nguyên C0>' nên loại (0.0)."
+    ),
+    "text": "6 * 7 = 42\nĐáp số: \\boxed{42}",
+    "answer": "42",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
